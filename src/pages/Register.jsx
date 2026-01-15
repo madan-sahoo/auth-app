@@ -9,10 +9,22 @@ export default function Register() {
     password: ""
   });
 
+  const [message, setMessage] = useState(null);
+  const [type, setType] = useState("success");
+
   const navigate = useNavigate();
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const showMessage = (msg, msgType = "success") => {
+    setMessage(msg);
+    setType(msgType);
+
+    setTimeout(() => {
+      setMessage(null);
+    }, 3000);
   };
 
   const handleSubmit = async (e) => {
@@ -21,14 +33,17 @@ export default function Register() {
     try {
         const response = await register(form);
         if (response.status === 201) {
-            alert("User registered successfully.");
-            navigate("/dashboard");
+            showMessage("User registered successfully", "success");
+
+            setTimeout(() => {
+                navigate("/login");
+            }, 2000);
         }
     } catch (err) {
         if (err.response?.data?.message) {
-            alert(err.response.data.message);
+            showMessage(err.response.data.message, "danger");
         } else {
-            alert("Registration failed");
+            showMessage("Registration failed", "danger");
         }
     }
   };
@@ -37,6 +52,12 @@ export default function Register() {
     <div className="container-fluid min-vh-100 d-flex justify-content-center align-items-center">
       <div className="card p-4" style={{ width: "24rem" }}>
         <h3 className="text-center mb-3">Register</h3>
+
+        {message && (
+          <div className={`alert alert-${type} text-center`} role="alert">
+            {message}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           <div className="mb-3">

@@ -1,12 +1,13 @@
 import { useNavigate } from "react-router-dom";
+import { logout } from "../utils/Auth";
 
 export default function Dashboard() {
   const navigate = useNavigate();
   const username = "User";
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    navigate("/");
+    logout();
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -17,10 +18,8 @@ export default function Dashboard() {
         Hello <strong>{username}</strong>.
       </p>
 
-      <p>Need to protected.</p>
-
-      {/* <p>This is a protected page.</p>
-      <p>Only authenticated users can access this dashboard.</p> */}
+      <p>This is a protected page.</p>
+      <p>Only authenticated users can access this dashboard.</p>
 
       <button onClick={handleLogout}>Logout</button>
     </div>
